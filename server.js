@@ -29,20 +29,33 @@ app.get('/', (req, res) => {
 
 // GET all lessons
 app.get('/lessons', async (req, res) => {
-  res.json(await db.collection('lesson').find({}).toArray());
+  try {
+    const lessons = await db.collection('lesson').find({}).toArray();
+    res.json(lessons);
+  } catch (err) {
+    res.status(500).json({ error: 'Could not get lessons' });
+  }
 });
 
 // POST a new order
 app.post('/orders', async (req, res) => {
-  const result = await db.collection('order').insertOne(req.body);
-  res.json(result);
+  try {
+    const result = await db.collection('order').insertOne(req.body);
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({ error: 'Could not save order' });
+  }
 });
 
-// PUT: update ANY attribute of a lesson (gets the full 3%)
+// PUT: update any attribute of a lesson
 app.put('/lessons/:id', async (req, res) => {
-  const result = await db.collection('lesson').updateOne(
-    { _id: new ObjectId(req.params.id) },
-    { $set: req.body }
-  );
-  res.json(result);
+  try {
+    const result = await db.collection('lesson').updateOne(
+      { _id: new ObjectId(req.params.id) },
+      { $set: req.body }
+    );
+    res.json(result);
+  } catch (err) {
+    res.status(400).json({ error: 'Invalid lesson ID or update data' });
+  }
 });
