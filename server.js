@@ -23,6 +23,10 @@ MongoClient.connect(process.env.MONGO_URI).then(client => {
   app.listen(process.env.PORT || 3000, () => console.log('Server running'));
 });
 
+app.get('/', (req, res) => {
+  res.send('After School API is running. Try /lessons');
+});
+
 // GET all lessons
 app.get('/lessons', async (req, res) => {
   res.json(await db.collection('lesson').find({}).toArray());
