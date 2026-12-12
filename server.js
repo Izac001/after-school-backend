@@ -59,3 +59,8 @@ app.put('/lessons/:id', async (req, res) => {
     res.status(400).json({ error: 'Invalid lesson ID or update data' });
   }
 });
+
+// Any route not matched above returns a 404 message
+app.use((req, res) => {
+  res.status(404).json({ error: 'Route not found' });
+});
